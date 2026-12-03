@@ -1,0 +1,290 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado de usuario autenticado y configuración inicial de presupuesto.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "defaultMonthlyBudget": {
+          "type": "number"
+        },
+        "onboardingCompleted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "defaultMonthlyBudget",
+        "onboardingCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthBudget": {
+      "title": "MonthBudget",
+      "description": "Presupuesto mensual configurado por el usuario para un mes específico (YYYY-MM).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthId": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "monthlyBudget": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "monthId",
+        "monthlyBudget",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Gasto personal registrado en COP por el usuario.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthId": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "day": {
+          "type": "integer"
+        },
+        "isoDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Alimentación",
+            "Transporte",
+            "Servicios públicos",
+            "Ropa y compras personales",
+            "Entretenimiento y ocio"
+          ],
+          "maxLength": 40
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAtOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "monthId",
+        "day",
+        "isoDate",
+        "amount",
+        "category",
+        "description",
+        "createdAtOrder",
+        "createdAt"
+      ]
+    },
+    "Income": {
+      "title": "Income",
+      "description": "Ingreso adicional registrado en COP por el usuario.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthId": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "isoDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Salario",
+            "Trabajo independiente",
+            "Negocio",
+            "Inversiones",
+            "Regalo",
+            "Bonificación",
+            "Reembolso",
+            "Otro"
+          ],
+          "maxLength": 30
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": [
+            "Efectivo",
+            "Cuenta bancaria",
+            "Nequi",
+            "Daviplata",
+            "Tarjeta",
+            "Otro"
+          ],
+          "maxLength": 30
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAtOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "monthId",
+        "isoDate",
+        "amount",
+        "category",
+        "description",
+        "paymentMethod",
+        "createdAtOrder",
+        "createdAt"
+      ]
+    },
+    "Pocket": {
+      "title": "Pocket",
+      "description": "Bolsillo de presupuesto, ahorro o inversión perteneciente al usuario.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "type": {
+          "type": "string",
+          "enum": ["Presupuesto", "Ahorro", "Inversión"],
+          "maxLength": 20
+        },
+        "currentAmount": {
+          "type": "number"
+        },
+        "targetAmount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "type",
+        "currentAmount",
+        "targetAmount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil privado y estado de onboarding del usuario."
+    },
+    "/users/{userId}/monthBudgets/{monthId}": {
+      "schema": { "$ref": "#/entities/MonthBudget" },
+      "description": "Presupuestos mensuales configurados por el usuario."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Gastos registrados exclusivamente por este usuario."
+    },
+    "/users/{userId}/incomes/{incomeId}": {
+      "schema": { "$ref": "#/entities/Income" },
+      "description": "Ingresos registrados exclusivamente por este usuario."
+    },
+    "/users/{userId}/pockets/{pocketId}": {
+      "schema": { "$ref": "#/entities/Pocket" },
+      "description": "Bolsillos de presupuesto, ahorro e inversión del usuario."
+    }
+  }
+}
